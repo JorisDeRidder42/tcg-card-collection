@@ -5,7 +5,7 @@ import CardList from '../components/Card/CardList';
 import SkeletonCards from '../loaders/SkeletonCards';
 import { useAuth } from '../Context/authContext';
 import { getSetProgress } from '../utils/progress';
-import ProgressSection from '../components/ProgressSection';
+// import ProgressSection from '../components/ProgressSection';
 import SetHeader from '../components/Set/SetHeader';
 
 const SetDetail = () => {
@@ -40,10 +40,8 @@ const SetDetail = () => {
     return <div className="p-6">Set niet gevonden</div>;
   }
   const progress = getSetProgress(currentSet, savedCards, cards);
-  console.log('currentset', currentSet);
   return (
     <div className="container max-w-screen-xl mx-auto py-6">
-      {/* Terug knop */}
       <button
         className="btn btn-primary my-5 px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300"
         onClick={() => navigate('/')}

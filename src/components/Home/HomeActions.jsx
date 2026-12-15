@@ -1,7 +1,7 @@
-import React from "react";
-import { Stack } from "react-bootstrap";
-import { VscCollection } from "react-icons/vsc";
-import { CiLogout } from "react-icons/ci";
+import React from 'react';
+import { Stack } from 'react-bootstrap';
+import { VscBookmark } from 'react-icons/vsc';
+import { CiLogout } from 'react-icons/ci';
 
 const HomeActions = ({ navigate, logout, user, savedCards }) => {
   return (
@@ -9,22 +9,22 @@ const HomeActions = ({ navigate, logout, user, savedCards }) => {
       {/* Collectie knop */}
       <button
         className="btn d-flex align-items-center gap-2 px-4 py-2 border-0 fw-semibold text-white shadow-sm"
-        style={{ 
+        style={{
           background: 'linear-gradient(135deg, #4f46e5 0%, #9333ea 100%)',
-          borderRadius: '10px'
+          borderRadius: '10px',
         }}
         onClick={() => navigate('/saved')}
       >
-        <VscCollection size={18} /> Collection ({savedCards?.length || 0})
+        <VscBookmark size={18} /> Verzameling ({savedCards?.length || 0})
       </button>
 
       {/* Alleen ingelogde users */}
       {user && (
         <button
           className="btn d-flex align-items-center gap-2 px-4 py-2 border-0 fw-semibold text-white shadow-sm"
-          style={{ 
+          style={{
             background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-            borderRadius: '10px'
+            borderRadius: '10px',
           }}
           onClick={logout}
         >

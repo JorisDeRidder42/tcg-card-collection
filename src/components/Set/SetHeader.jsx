@@ -15,7 +15,6 @@ const SetHeader = ({ currentSet, progress }) => {
     <Card className="mt-5 text-light border-0 shadow-lg none-hover-card mb-4 p-4 rounded-4">
       <Card.Body className="p-0">
         <Row className="align-items-center">
-          {/* Linker kolom: Logo, Titel en de Info-pillen */}
           <Col
             xs={12}
             lg={5}

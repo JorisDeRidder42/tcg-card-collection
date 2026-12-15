@@ -8,6 +8,7 @@ import StyleGuide from './pages/StyleGuide';
 import CardDetail from './components/Card/CardDetail';
 import SetDetail from './pages/setDetail';
 import Friends from './pages/Friends';
+import SearchPage from './pages/SearchPage';
 
 const Routing = () => {
   return (
@@ -27,6 +28,7 @@ const Routing = () => {
       <Route path={'/styleguide'} element={<StyleGuide />} />
       <Route path={'/sets/:setId'} element={<SetDetail />} />
       <Route path={'/friends'} element={<Friends />} />
+      <Route path={'/search'} element={<SearchPage />} />
       <Route path={'*'} element={<Fault />} />
     </Routes>
   );

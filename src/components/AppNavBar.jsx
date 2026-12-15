@@ -12,31 +12,18 @@ const AppNavbar = () => {
     if (searchQuery.trim()) {
       navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery('');
+      console.log('searchQuery', searchQuery);
     }
   };
 
   return (
-    <Navbar
-      expand="lg"
-      sticky="top"
-      className="border-bottom border-secondary border-opacity-25 shadow-lg py-3"
-      style={{
-        backgroundColor: 'rgba(15, 23, 42, 0.85)',
-        backdropFilter: 'blur(12px)',
-        zIndex: 1000,
-      }}
-    >
+    <Navbar expand="lg" sticky="top" className="shadow-lg py-3">
       <Container>
-        {/* Logo / Brand */}
         <Navbar.Brand
           as={Link}
           to="/"
           className="fw-bold text-light d-flex align-items-center gap-2"
-          style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}
         >
-          <span className="p-2 rounded-3 d-flex align-items-center justify-content-center text-white">
-            ⚡
-          </span>
           <span>Pokémon TCG</span>
         </Navbar.Brand>
 
@@ -46,11 +33,9 @@ const AppNavbar = () => {
         />
 
         <Navbar.Collapse id="main-navbar-nav">
-          {/* Globale Zoekbalk in het midden */}
           <Form
             onSubmit={handleSearch}
             className="d-flex mx-auto my-3 my-lg-0 w-100"
-            style={{ maxWidth: '420px' }}
           >
             <div className="input-group">
               <Form.Control
@@ -83,28 +68,12 @@ const AppNavbar = () => {
           <Nav className="ms-auto align-items-lg-center gap-2 mt-2 mt-lg-0">
             <Nav.Link
               as={Link}
-              to="/"
-              className="text-light px-3 py-2 rounded-3 d-flex align-items-center gap-2"
-              style={{ transition: 'background 0.2s ease' }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.backgroundColor =
-                  'rgba(255, 255, 255, 0.05)')
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.backgroundColor = 'transparent')
-              }
-            >
-              <VscHome size={18} /> Sets
-            </Nav.Link>
-
-            <Nav.Link
-              as={Link}
               to="/saved"
               className="text-light px-3 py-2 rounded-3 d-flex align-items-center gap-2"
               style={{ transition: 'background 0.2s ease' }}
               onMouseEnter={(e) =>
                 (e.currentTarget.style.backgroundColor =
-                  'rgba(255, 255, 255, 0.05)')
+                  'rgba(30, 41, 59, 0.6)')
               }
               onMouseLeave={(e) =>
                 (e.currentTarget.style.backgroundColor = 'transparent')
