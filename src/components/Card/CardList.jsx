@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { VscCheck, VscAdd } from 'react-icons/vsc';
+import placeholder from '../../assets/images/placeholder.svg';
 
 const CardList = ({
   cards,
@@ -47,7 +48,10 @@ const CardList = ({
                         objectFit: 'contain',
                         transition: 'transform 0.2s ease',
                       }}
-                      onError={(e) => (e.target.src = '/placeholder.svg')}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = placeholder;
+                      }}
                       onClick={() => onCardDetailClick(card)}
                     />
                   </div>
