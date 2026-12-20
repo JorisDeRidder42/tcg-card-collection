@@ -2,7 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './pages/ProtectedRoute';
 import Fault from './pages/fault';
 import Home from './pages/Home';
-import Login from './Pages/Login';
+import Login from './pages/Login';
 import SavedCardsPage from './pages/SavedCardsPage';
 import StyleGuide from './pages/StyleGuide';
 import CardDetail from './components/Card/CardDetail';

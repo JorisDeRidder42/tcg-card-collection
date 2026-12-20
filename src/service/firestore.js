@@ -17,5 +17,5 @@ export const addCardToCollection = async (userId, card) => {
 export const getUserCollection = async (userId) => {
   const colRef = collection(db, 'users', userId, 'collection');
   const snapshot = await getDocs(colRef);
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 };

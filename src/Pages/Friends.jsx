@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap';
 
 import { useAuth } from '../Context/authContext';
+import { collection, getDocs } from 'firebase/firestore';
 
 const Friends = () => {
   const [search, setSearch] = useState('');
@@ -20,12 +21,18 @@ const Friends = () => {
     setSearching(true);
 
     try {
-      const results = await searchUsers(search);
-      if (results.length === 0) {
+      console.log('zoekterm:', search);
+      const results = await searchUsers(search.trim());
+      console.log('res', results);
+
+      if (!results || results.length === 0) {
         setSearchResult(null);
+        console.log('geen gebruilers gevonden');
         return;
       }
       setSearchResult(results[0]);
+    } catch (error) {
+      console.error('Zoeken mislukt:', error);
     } finally {
       setSearching(false);
     }
@@ -94,30 +101,8 @@ const Friends = () => {
         <section className="friends-section">
           <div className="d-flex justify-content-between align-items-center mb-4">
             <h2>My Friends</h2>
-
             <span className="friends-count text-light">0 Friends</span>
           </div>
-          {/* <Row>
-            <Col md={6} lg={4}>
-              <Card className="friend-card">
-                <Card.Body>
-                  <div className="friend-avatar">👤</div>
-
-                  <h4>TrainerName</h4>
-
-                  <p className="friend-status">128 Pokémon</p>
-
-                  <div className="d-flex gap-2">
-                    <Button variant="primary" className="flex-grow-1">
-                      Collection
-                    </Button>
-
-                    <Button variant="outline-light">Trade</Button>
-                  </div>
-                </Card.Body>
-              </Card>
-            </Col>
-          </Row> */}
         </section>
       </Container>
     </div>
