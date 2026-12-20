@@ -7,7 +7,6 @@ import React, {
 } from 'react';
 import { auth, db } from '../config/firebase';
 import {
-  createUserWithEmailAndPassword,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -24,6 +23,7 @@ import {
   serverTimestamp,
   query,
   where,
+  addDoc,
 } from 'firebase/firestore';
 
 import { toast } from 'react-toastify';
@@ -59,6 +59,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const sendFriendRequest = async (receiverId) => {
+    console.log('sendRequest');
     if (!user || !receiverId) {
       return false;
     }
@@ -72,11 +73,9 @@ export const AuthProvider = ({ children }) => {
       });
 
       toast.success('Friend request sent!');
-
       return true;
     } catch (error) {
       console.error('Friend request error:', error);
-
       toast.error('Could not send friend request.');
 
       return false;

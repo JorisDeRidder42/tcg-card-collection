@@ -27,7 +27,7 @@ const Friends = () => {
 
       if (!results || results.length === 0) {
         setSearchResult(null);
-        console.log('geen gebruilers gevonden');
+        console.log('geen gebruikers gevonden...');
         return;
       }
       setSearchResult(results[0]);
@@ -101,7 +101,7 @@ const Friends = () => {
         <section className="friends-section">
           <div className="d-flex justify-content-between align-items-center mb-4">
             <h2>My Friends</h2>
-            <span className="friends-count text-light">0 Friends</span>
+            <span className="friends-count text-light">Friends</span>
           </div>
         </section>
       </Container>
